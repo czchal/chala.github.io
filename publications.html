@@ -1,67 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta name="theme-color" content="#111827">
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Publications - Chala Adane Deresa</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/style.css">
-    <script defer src="assets/main.js"></script>
-    <script defer src="assets/visitor-simple-clean.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publications · Chala Adane Deresa</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/main.js"></script>
 </head>
-<body>
-    <div class="container">
-        <header>
-            <div class="site-title">
-                <a href="index.html">Chala Adane Deresa</a>
-            </div>
-            <nav>
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="publications.html">Publications</a>
-            <a href="blog.html">Blog</a>
-        </nav>
-            <button class="theme-toggle" aria-label="Toggle dark mode">
-                <span class="sun-icon">☀️</span>
-                <span class="moon-icon">🌙</span>
-            </button>
-        </header>
-    <main>
-        <section class="content-card fade-in publications-list">
-            <ul>
-                <li>
-                    <strong>Chala Adane Deresa</strong>, Minchae Kim, Sung Jun Kim, Han-Lim Choi. "Sensitivity-Augmented Iterative Best-Response MPC in a Three Player Orbital Differential Game."  <em>AIAA Scitech 2026</em>. (Accepted)
-                </li>
-                <li>
-                    <strong>Chala Adane Deresa</strong>, Dong-Woo Han, Han-Lim Choi. "Trajectory Optimization for Multi-Agent 6-DOF On-Orbit Inspection Missions." <em>CAMSAT 2025</em>. (Accepted)
-                </li>
-                <li>
-                    <strong>Chala Adane Deresa</strong>, Joshua Julian Damanik, Su-Jeong Park,  Wajih Imliki, Han-Lim Choi. "Hierarchical Navigation in Cluttered Environments for Differential-Drive Robots via Spatio-Temporal Risk and Nonlinear MPC." <em>ICCAS 2025</em>. (Accepted)
-                </li>
-                 <li>
-                    Joshua Julian Damanik, Jae-Won Jung, <strong>Chala Adane Deresa</strong>, Han-Lim Choi. "Lics: Navigation using learned-imitation on cluttered space." <em>IEEE Robotics and Automation Letters</em>, 2024.
-                </li>
-                <li>
-                    <strong>Chala Adane Deresa</strong>, Nam Gihun, Jiyun Lee. "Performance Analysis of RAIM-based Integrity Monitoring Algorithm for LADGNSS/Barometer Sensor Integrated Navigation System." <em>Korean Navigation Institute (KONI) Conference</em>, 2023. <strong>(Best Paper Award)</strong>
-                </li>
-                
-            </ul>
-        </section>
+<body id="home">
+  <header>
+    <a class="name" href="index.html#home">Chala Adane Deresa</a>
+  </header>
+  <nav aria-label="Main">
+    <a href="index.html#home">Home</a>
+    <a href="index.html#news">News</a>
+    <a href="index.html#research">Research</a>
+    <a href="about.html">About</a>
+    <a href="publications.html" aria-current="page">Publications</a>
+    <a href="blog.html">Blog</a>
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode" hidden></button>
+  </nav>
 
-        <!-- Visitor Statistics -->
-        <div id="visitor-stats" class="visitor-subtle fade-in">
-            <div id="visitor-countries" class="visitor-countries-subtle">
-                <!-- Countries will be populated here -->
-            </div>
+  <main>
+    <h1>Publications</h1>
+
+    <section class="publications">
+      <h2>2026</h2>
+      <article>
+        <div>
+          <h3><a href="projects/mpc-orbital-game.html">Sensitivity-Augmented Iterative Best-Response MPC in a Three Player Orbital Differential Game</a></h3>
+          <p><strong>Chala Adane Deresa</strong>, Minchae Kim, Sung Jun Kim, Han-Lim Choi</p>
+          <p class="venue">AIAA SciTech 2026</p>
+          <div class="resources"><a href="projects/mpc-orbital-game.html">Project</a><a href="https://doi.org/10.2514/6.2026-1164">Paper</a><a href="projects/mpc-orbital-game.html#results">Results</a></div>
         </div>
+      </article>
+    </section>
 
-    </main>
-    <footer>
-        <p>&copy; 2025 Chala Adane Deresa</p>
-    </footer>
+    <section class="publications">
+      <h2>2025</h2>
+      <article>
+        <div>
+          <h3><a href="projects/trajectory-optimization.html">Trajectory Optimization for Multi-Agent 6-DOF On-Orbit Inspection Missions</a></h3>
+          <p><strong>Chala Adane Deresa</strong>, Dong-Woo Han, Han-Lim Choi</p>
+          <p class="venue">IFAC CAMSAT 2025</p>
+          <div class="resources"><a href="projects/trajectory-optimization.html">Project</a><a href="https://doi.org/10.1016/j.ifacol.2026.01.076">Paper</a><a href="projects/trajectory-optimization.html#video">Video</a><a href="projects/trajectory-optimization.html#visualizations">Visualizations</a></div>
+        </div>
+      </article>
+      <article>
+        <div>
+          <h3><a href="projects/robot-navigation.html">Hierarchical Navigation in Cluttered Environments for Differential-Drive Robots Via Spatio-Temporal Risk and Nonlinear MPC</a></h3>
+          <p><strong>Chala Adane Deresa</strong>, Joshua Julian Damanik, Su-Jeong Park, Wajih Imliki, Han-Lim Choi</p>
+          <p class="venue">ICCAS 2025</p>
+          <div class="resources"><a href="projects/robot-navigation.html">Project</a><a href="https://doi.org/10.23919/iccas66577.2025.11301166">Paper</a><a href="projects/robot-navigation.html#video">Video</a></div>
+        </div>
+      </article>
+      <article>
+        <div>
+          <h3><a href="projects/learned-imitation.html">LiCS: Navigation Using Learned-Imitation on Cluttered Space</a></h3>
+          <p>Joshua Julian Damanik, Jae-Won Jung, <strong>Chala Adane Deresa</strong>, Han-Lim Choi</p>
+          <p class="venue">IEEE Robotics and Automation Letters, 2025</p>
+          <div class="resources"><a href="projects/learned-imitation.html">Project</a><a href="https://doi.org/10.1109/lra.2024.3518078">Paper</a><a href="https://github.com/damanikjosh/the-barn-challenge">Code</a><a href="projects/learned-imitation.html#video">Video</a></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="publications">
+      <h2>2023</h2>
+      <article>
+        <div>
+          <h3>Performance Analysis of RAIM-based Integrity Monitoring Algorithm for LADGNSS/Barometer Sensor Integrated Navigation System</h3>
+          <p><strong>Chala Adane Deresa</strong>, Nam Gihun, Jiyun Lee</p>
+          <p class="venue">Korean Navigation Institute Conference, 2023</p>
+          <div class="resources"><a href="https://ae.kaist.ac.kr/boards/view/board_news_en/13143">Best Paper Award</a></div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>© Chala Adane Deresa</footer>
 </body>
 </html>

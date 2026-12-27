@@ -1,104 +1,90 @@
+const root = document.documentElement;
+const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+let preference;
+try {
+  preference = localStorage.getItem('theme');
+} catch {
+  // The system preference still works if storage is blocked.
+}
 
-// === Theme + Motion + Reveal ==============================================
-(function () {
-  // Initial theme on load (reduce FOUC)
-  try {
-    const saved = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (saved === 'dark' || (!saved && prefersDark)) {
-      document.documentElement.classList.add('js-dark-start');
-    }
-  } catch (_) {}
-})();
+function applyTheme() {
+  root.dataset.theme = preference || (systemTheme.matches ? 'dark' : 'light');
+}
+applyTheme();
+systemTheme.addEventListener('change', applyTheme);
 
 document.addEventListener('DOMContentLoaded', () => {
-  const body = document.body;
-  const themeToggle = document.querySelector('.theme-toggle');
-
-  // Apply starting theme
-  const saved = localStorage.getItem('theme');
-  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  if (saved === 'dark' || (!saved && prefersDark) || document.documentElement.classList.contains('js-dark-start')) {
-    body.classList.add('dark-mode');
-  }
-
-  // Sync aria-pressed and label
-  function updateToggleA11y() {
-    const dark = body.classList.contains('dark-mode');
-    if (themeToggle) {
-      themeToggle.setAttribute('aria-pressed', String(dark));
-      themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  const toggle = document.querySelector('.theme-toggle');
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme();
+    try {
+      localStorage.setItem('theme', preference);
+    } catch {
+      // Keep the chosen theme for this page.
     }
-  }
-  updateToggleA11y();
-
-  // Toggle handler
-  themeToggle?.addEventListener('click', () => {
-    body.classList.toggle('dark-mode');
-    const dark = body.classList.contains('dark-mode');
-    localStorage.setItem('theme', dark ? 'dark' : 'light');
-    updateToggleA11y();
   });
 
-  // Respect changes in OS setting if user has not explicitly chosen
-  try {
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    media.addEventListener?.('change', (e) => {
-      const explicit = localStorage.getItem('theme');
-      if (!explicit) {
-        body.classList.toggle('dark-mode', e.matches);
-        updateToggleA11y();
-      }
-    });
-  } catch(_) {}
+  const news = document.querySelector('#news');
+  if (!news) return;
 
-  // IntersectionObserver reveal
-  const elements = document.querySelectorAll('.fade-in');
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
+  const links = [...document.querySelectorAll('nav a[href^="#"]')];
+  const sections = links.map(link => document.querySelector(link.hash));
+  const nav = document.querySelector('nav');
+  function highlightSection() {
+    const threshold = nav.offsetHeight + 32;
+    const atBottom = window.scrollY + window.innerHeight >= root.scrollHeight - 1;
+    let current = 0;
+    sections.forEach((section, i) => {
+      if (section.getBoundingClientRect().top <= threshold) current = i;
+    });
+    // On tall screens the last heading may never reach the sticky navigation.
+    if (atBottom) {
+      const target = links.findIndex(link => link.hash === location.hash);
+      if (target >= 0 && sections[target].getBoundingClientRect().top >= 0) {
+        current = target;
+      } else if (window.scrollY > 0) {
+        current = sections.length - 1;
       }
     }
-  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', highlightSection, { passive: true });
+  window.addEventListener('hashchange', highlightSection);
+  window.addEventListener('resize', highlightSection);
+  highlightSection();
 
-  elements.forEach(el => observer.observe(el));
-});
+  const list = news.querySelector('ul');
+  const more = news.querySelector('button');
+  const limit = 3;
+  function expandNews(expanded) {
+    [...list.children].forEach((item, i) => {
+      item.hidden = !expanded && i >= limit;
+    });
+    more.setAttribute('aria-expanded', String(expanded));
+    more.textContent = expanded ? 'Show less' : 'More news';
+    highlightSection();
+  }
+  more.addEventListener('click', () => expandNews(more.getAttribute('aria-expanded') !== 'true'));
 
-// === Load News Items from JSON with Show More/Show Less ===
-fetch("assets/news.json")
-  .then(res => res.json())
-  .then(items => {
-    const list = document.querySelector("#news .news-list");
-    const toggleBtn = document.getElementById("toggle-news");
-    list.innerHTML = "";
-
-    const maxVisible = 8; // number of items to show initially
-    let expanded = false;
-
-    function render() {
-      list.innerHTML = "";
-      const visibleItems = expanded ? items : items.slice(0, maxVisible);
-      visibleItems.forEach(item => {
-        const li = document.createElement("li");
-        li.innerHTML = `<span class="date">${item.date}</span> — ${item.text}`;
-        list.appendChild(li);
+  fetch('assets/news.json')
+    .then(response => response.json())
+    .then(items => {
+      if (!items.length) return;
+      const rows = items.map(item => {
+        const row = document.createElement('li');
+        row.innerHTML = `<span class="date">${item.date}</span><span>${item.text}</span>`;
+        return row;
       });
-
-      if (items.length > maxVisible) {
-        toggleBtn.style.display = "inline-block";
-        toggleBtn.textContent = expanded ? "Show Less" : "Show More";
-      } else {
-        toggleBtn.style.display = "none";
-      }
-    }
-
-    toggleBtn.addEventListener("click", () => {
-      expanded = !expanded;
-      render();
+      list.replaceChildren(...rows);
+      more.hidden = rows.length <= limit;
+      expandNews(false);
+    })
+    .catch(() => {
+      // Keep the latest announcement in the HTML if the news file is unavailable.
     });
-
-    render();
-  })
-  .catch(err => console.error("Error loading news:", err));
+});

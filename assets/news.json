@@ -1,39 +1,38 @@
 [
-    {
-      "date": "Oct 2025",
-      "text": "📄 Presented our paper <em>Trajectory Optimization for Multi-Agent 6-DOF On-Orbit Inspection Missions</em> at <strong>CAMSAT 2025</strong>, Würzburg, Germany."
-    },
-    {
-      "date": "Aug 2025",
-      "text": "🎤 Presented M.S. Thesis Proposal Defense."
-    },
-    {
-      "date": "Aug 2025",
-      "text": "📄 Our paper <em>Sensitivity-Augmented Iterative Best-Response MPC in a Three Player Orbital Differential Game</em> was accepted to <strong>AIAA Scitech 2026</strong>."
-    },
-    {
-      "date": "Jan 2025",
-      "text": "🏆 Won <strong>1nd Place</strong> in the <strong>2025 AIAA KSPDG Challenge</strong>."
-    },
-    {
-      "date": "Dec 2024",
-      "text": "📄 Our paper <em>Lics: Navigation using learned-imitation on cluttered space</em> was published in <strong>RA-L</strong>."
-    },
-    {
-      "date": "Nov 2024",
-      "text": "🏆 Won <strong>7th Prize Award</strong> at <strong>F1Tenth Korea Championship</strong>."
-    },
-    {
-      "date": "May 2024",
-      "text": "🥇 Won <strong>First Place</strong> in <strong>BARN Challenge 2024 Hardware Competition</strong>."
-    },
-    {
-      "date": "May 2024",
-      "text": "🥇 Won <strong>First Place</strong> in <strong>BARN Challenge 2024 Simulation Competition</strong>."
-    },
-    {
-      "date": "Feb 2024",
-      "text": "🎓 Started <strong>Master’s Degree</strong>."
-    }
-  ]
-  
+  {
+    "date": "Aug 2026",
+    "text": "I started my PhD in Aerospace Engineering at UIUC and joined the <a href=\"https://sal.aerospace.illinois.edu/\">Space Autonomy Lab</a>."
+  },
+  {
+    "date": "Oct 2025",
+    "text": "I presented our <a href=\"projects/trajectory-optimization.html\">work on multi-agent spacecraft inspection</a> at CAMSAT in Würzburg, Germany."
+  },
+  {
+    "date": "Aug 2025",
+    "text": "Our <a href=\"projects/mpc-orbital-game.html\">paper on orbital differential games</a> was accepted at AIAA SciTech 2026."
+  },
+  {
+    "date": "Aug 2025",
+    "text": "I defended my master’s thesis proposal at KAIST."
+  },
+  {
+    "date": "Jan 2025",
+    "text": "Our team won first place in the 2025 AIAA KSPDG Challenge."
+  },
+  {
+    "date": "Dec 2024",
+    "text": "IEEE Robotics and Automation Letters published our <a href=\"projects/learned-imitation.html\">LiCS paper</a> online."
+  },
+  {
+    "date": "Nov 2024",
+    "text": "I won seventh prize at the F1TENTH Korea Championship."
+  },
+  {
+    "date": "May 2024",
+    "text": "Our team won first place in both the hardware and simulation competitions at the BARN Challenge."
+  },
+  {
+    "date": "Feb 2024",
+    "text": "I started my master’s degree in Aerospace Engineering at KAIST."
+  }
+]

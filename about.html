@@ -1,119 +1,101 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta name="theme-color" content="#111827">
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About - Chala Adane Deresa</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Lora:wght@500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/style.css">
-    <script defer src="assets/main.js"></script>
-    <script defer src="assets/visitor-simple-clean.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · Chala Adane Deresa</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/main.js"></script>
 </head>
-<body>
+<body id="home">
+  <header>
+    <a class="name" href="index.html#home">Chala Adane Deresa</a>
+  </header>
+  <nav aria-label="Main">
+    <a href="index.html#home">Home</a>
+    <a href="index.html#news">News</a>
+    <a href="index.html#research">Research</a>
+    <a href="about.html" aria-current="page">About</a>
+    <a href="publications.html">Publications</a>
+    <a href="blog.html">Blog</a>
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode" hidden></button>
+  </nav>
 
-    <div class="container">
-        <header>
-            <div class="site-title">
-                <a href="index.html">Chala Adane Deresa</a>
-            </div>
-            <nav>
-                <a href="index.html">Home</a>
-                <a href="about.html" class="active">About</a>
-                <a href="publications.html">Publications</a>
-                <a href="blog.html">Blog</a>
-            </nav>
-            <button class="theme-toggle" aria-label="Toggle dark mode">
-                <span class="sun-icon">☀️</span>
-                <span class="moon-icon">🌙</span>
-            </button>
-        </header>
+  <main>
+    <h1>About me</h1>
+    <p>I’m a PhD student in the <a href="https://aerospace.illinois.edu/">Department of Aerospace Engineering</a> at the University of Illinois Urbana-Champaign (UIUC). I work with <a href="https://aerospace.illinois.edu/directory/profile/minduli">Prof. Minduli Wijayatunga</a> in the <a href="https://sal.aerospace.illinois.edu/">Space Autonomy Lab</a>.</p>
+    <p>My research focuses on guidance, navigation, and control for autonomous spacecraft and mobile robots. I’m interested in how multiple spacecraft can coordinate their trajectories, inspect a target, and avoid collisions while conserving fuel.</p>
 
-        <main>
-            <section class="intro-section fade-in">
-                <div class="profile-picture-container">
-                    <img src="assets/Chala.png" alt="Chala Adane Deresa" class="profile-picture">
-                </div>
-                <div class="bio-container">
-                    <h1>About Me</h1>
-                    <p>I am a graduate research student pursuing a Master's degree in Aerospace Engineering at KAIST. As a member of the Laboratory for Information and Control Systems (LICS), I have the privilege of being advised by Professor Hanlim Choi.</p>
-                    <p>My work focuses on applying principles from modern control theory and mathematical optimization to solve complex challenges in spacecraft Guidance, Navigation, and Control (GNC). My specific focus is on developing robust and efficient algorithms that enable greater autonomy in spacecraft missions and mobile robotics.</p>
-                </div>
-            </section>
+    <section>
+      <h2>Education</h2>
+      <ul class="history">
+        <li>
+          <strong>PhD in Aerospace Engineering</strong>, University of Illinois Urbana-Champaign, August 2026–present<br>
+          I work with <a href="https://aerospace.illinois.edu/directory/profile/minduli">Prof. Minduli Wijayatunga</a> in the <a href="https://sal.aerospace.illinois.edu/">Space Autonomy Lab</a>.
+        </li>
+        <li>
+          <strong>MS in Aerospace Engineering</strong>, KAIST, Daejeon, South Korea, 2024–2026<br>
+          I studied stochastic optimal control, learning-based control, robot planning, and spacecraft guidance, navigation, and control with <a href="https://scholar.google.com/citations?user=v5hGAWMAAAAJ&amp;hl=en">Prof. Han-Lim Choi</a>.
+        </li>
+        <li>
+          <strong>BE in Aerospace Engineering</strong>, KAIST, Daejeon, South Korea, 2020–2024<br>
+          I studied navigation integrity monitoring for autonomous urban air mobility.
+        </li>
+      </ul>
+    </section>
 
-            <section class="content-card">
-                <h2>Education</h2>
-                <ul>
-                    <li><strong>M.S. Aerospace Engineering</strong>, KAIST, Daejeon, South Korea (2024 - 2026, expected)<br>
-                        <em>Advisor:</em> Prof. Han-Lim Choi<br>
-                        <em>Research:</em> Stochastic Optimal Control, Learning-Based Control, Mobile Robot Planning, Spacecraft GNC
-                    </li>
-                    <li><strong>B.E. Aerospace Engineering</strong>, KAIST, Daejeon, South Korea (2020 - 2024)<br>
-                        <em>Research:</em> Navigation Integrity Monitoring for Autonomous Urban Air Mobility
-                    </li>
-                </ul>
-            </section>
+    <section>
+      <h2>Research experience</h2>
+      <ul class="history">
+        <li>
+          <strong><a href="https://sal.aerospace.illinois.edu/">Space Autonomy Lab</a>, UIUC</strong> · August 2026–present<br>
+          PhD student with Prof. Minduli Wijayatunga, studying spacecraft autonomy and safe control.
+        </li>
+        <li>
+          <strong><a href="https://lics.kaist.ac.kr/">Laboratory for Information and Control Systems</a>, KAIST</strong> · March 2024–2026<br>
+          Graduate student researcher with Prof. Han-Lim Choi, working on control theory, robot navigation, and differentiable optimization.
+        </li>
+        <li>
+          <strong>Space Prototyping Lab, KAIST</strong> · July–September 2023<br>
+          Independent study with Prof. Hyosang Yoon on spacecraft attitude determination and control, and simulator design.
+        </li>
+        <li>
+          <strong>Global Navigation Satellite Systems Lab, KAIST</strong> · December 2021–December 2022<br>
+          Undergraduate research with Prof. Jiyun Lee on GPS, RAIM, and LADGNSS/barometer integration.
+        </li>
+        <li>
+          <strong>Flight Dynamics and Control, KAIST</strong> · June–August 2021<br>
+          Independent study with Prof. Chang Hun Lee on numerical methods for control and rocket landing optimization.
+        </li>
+      </ul>
+    </section>
 
-            <section class="content-card">
-                <h2>Research Experience</h2>
-                <ul>
-                    <li><strong>Laboratory for Information and Control Systems (LiCS), KAIST</strong> (Mar. 2024 – Present)<br>
-                        Graduate Student Researcher | <em>Advisor: Prof. Han-Lim Choi</em><br>
-                        Focus: Control Theory, Robot Navigation, Differentiable Optimization.
-                    </li>
-                    <li><strong>Space Prototyping Lab, KAIST</strong> (Jul. – Sep. 2023)<br>
-                        Independent Study | <em>Advisor: Prof. Hyosang Yoon</em><br>
-                        Focus: Spacecraft attitude determination & control, simulator design.
-                    </li>
-                    <li><strong>Global Navigation Satellite Systems Lab, KAIST</strong> (Dec. 2021 – Dec. 2022)<br>
-                        Undergraduate Research Student | <em>Advisor: Prof. Jiyun Lee</em><br>
-                        Focus: GPS & RAIM research, RAIM-based LADGNSS/barometer integration.
-                    </li>
-                    <li><strong>Flight Dynamics and Control, KAIST</strong> (Jun. – Aug. 2021)<br>
-                        Independent Study | <em>Advisor: Prof. Chang Hun Lee</em><br>
-                        Focus: Numerical methods for control, rocket landing optimization.
-                    </li>
-                </ul>
-            </section>
+    <section id="honors">
+      <h2>Awards and honors</h2>
+      <ul>
+        <li><a href="https://sal.aerospace.illinois.edu/people.html">Illinois Distinguished Fellowship</a>, 2026</li>
+        <li>First place, 2nd AIAA Non-Cooperative Space Operations Challenge, 2025</li>
+        <li>First place in hardware and simulation, ICRA BARN Challenge, 2024</li>
+        <li><a href="https://ae.kaist.ac.kr/boards/view/board_news_en/13143">Best Paper Award</a>, Korean Institute of Navigation Conference, 2023</li>
+        <li>Grand prize, Pioneers 2071: Questioning the Next 50 Years, 2021</li>
+        <li>Global Korea Scholarship, 2019–2024</li>
+        <li>Ranked first among more than 500,000 candidates in the Ethiopian National School Leaving Examination, 2018</li>
+      </ul>
+    </section>
 
-             <section class="content-card">
-                <h2>Awards and Honors</h2>
-                <ul>
-                    <li>1st Team, 2nd AIAA Non-cooperative Differential Game Challenge 2025</li>
-                    <li>1st Team, ICRA 2024 Barn Challenge 2024</li>
-                    <li>Best Paper Award, Korean Institute of Navigation Conference 2023</li>
-                    <li>Grand Prize Winner, Pioneers 2071: Questioning the Next 50 Years 2021</li>
-                    <li>Global Korea Scholarship, 2019-2024</li>
-                    <li>Rank 1, Ethiopian National School Leaving Examination (out of 500,000+ candidates) 2018</li>
-                </ul>
-            </section>
+    <section>
+      <h2>Skills</h2>
+      <ul>
+        <li>Languages: Python, C++17, MATLAB</li>
+        <li>Python Ecosystem: PyTorch, TensorFlow, Scikit-learn, NumPy, Pandas, OpenCV, spaCy</li>
+        <li>C++ Libraries: Standard Template Library (STL), Eigen, Point Cloud Library (PCL)</li>
+        <li>Robotics &amp; Simulation: ROS / ROS 2, Gazebo, PyBullet</li>
+        <li>Mathematical Optimization: CasADi, CVXPY, Gurobi, Ceres Solver</li>
+        <li>Developer Tools: Git, Docker</li>
+      </ul>
+    </section>
+  </main>
 
-            <section class="content-card">
-                <h2>Skills</h2>
-                <ul class="skills-list">
-                    <li>Languages: Python, C++17, MATLAB</li>
-                    <li>Python Ecosystem: PyTorch, TensorFlow, Scikit-learn, NumPy, Pandas, OpenCV, spaCy</li>
-                    <li>C++ Libraries: Standard Template Library (STL), Eigen, Point Cloud Library (PCL)</li>
-                    <li>Robotics & Simulation: ROS / ROS 2, Gazebo, PyBullet</li>
-                    <li>Mathematical Optimization: CasADi, CVXPY, Gurobi, Ceres Solver</li>
-                    <li>Developer Tools: Git, Docker</li>
-                </ul>
-            </section>
-
-            <!-- Visitor Statistics -->
-            <div id="visitor-stats" class="visitor-subtle fade-in">
-                <div id="visitor-countries" class="visitor-countries-subtle">
-                    <!-- Countries will be populated here -->
-                </div>
-            </div>
-        </main>
-
-        <footer>
-            <p>&copy; 2025 Chala Adane Deresa</p>
-        </footer>
-    </div>
+  <footer>© Chala Adane Deresa</footer>
 </body>
 </html>

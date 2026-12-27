@@ -1,0 +1,10 @@
+body { margin: 0; }
+
+/* Stack the two scales without overriding the transforms Plotly updates during playback. */
+.infolayer .colorbar {
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: .8;
+  translate: 0 -42%;
+}
+.infolayer .colorbar ~ .colorbar { translate: 0 43%; }
